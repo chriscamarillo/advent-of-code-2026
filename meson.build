@@ -15,6 +15,7 @@ sources = [
   'src/main.c',
   'src/solvers.c',
   'src/day1.c',
+  'src/day2.c',
 ]
 
 exe = executable(
