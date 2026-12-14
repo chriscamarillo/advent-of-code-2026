@@ -3,8 +3,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-int part1(char*);
-int part2(char*);
+static int part1(char*);
+static int part2(char*);
 
 const int dmap[6][6] = {
     {6, 1, 2, 3, 4, 5},
@@ -37,7 +37,7 @@ int day2(FILE *in, int part) {
     return part2(program);
 }
 
-int part1(char *program) {
+static int part1(char *program) {
     int d = 0;
 
     int pos = 0;
@@ -52,7 +52,7 @@ int part1(char *program) {
     return d;
 }
 
-int part2(char *program) {
+static int part2(char *program) {
     int d = 0;
 
     // count em up
