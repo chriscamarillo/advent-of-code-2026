@@ -1,8 +1,9 @@
 #include "solvers.h"
 
 static const solver solvers[] = {
-    [1] = day1,
-    [2] = day2,
+    #define X(n) [n] = day##n,
+        DAYS
+    #undef X
 };
 
 solver solver_for(int day) {

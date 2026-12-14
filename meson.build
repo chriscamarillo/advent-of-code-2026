@@ -6,17 +6,22 @@ project(
   default_options : ['warning_level=3'],
 )
 
-dependencies = [
-]
+fs = import('fs')
+
+dependencies = []
 
 inc = include_directories('include')
 
 sources = [
   'src/main.c',
   'src/solvers.c',
-  'src/day1.c',
-  'src/day2.c',
 ]
+foreach n : range(1, 13)
+  f = 'src/day@0@.c'.format(n)
+  if fs.exists(f)
+    sources += f
+  endif
+endforeach
 
 exe = executable(
   'aoc',
